@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16325C">
+  <title>歯科医院マーケティング管理室｜企画提案書 2026</title>
+  <style>
+    :root{--navy:#16325C;--ice:#EAF1F8;--gold:#B8933E;--ink:#1F2A37;--gray:#5A6572;--red:#B3402F;--white:#fff;--ease:cubic-bezier(.22,1,.36,1);--scale:1}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0e203b}
+    body{font-family:"Yu Gothic",YuGothic,"Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+    button{font:inherit}
+    .deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center;background:#f8fafc;overflow:hidden;box-shadow:0 30px 100px #07111f80;user-select:none}
+    .slide{position:absolute;inset:0;padding:82px 108px 82px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s var(--ease);background:linear-gradient(140deg,#fff 0%,#f7fafd 65%,#edf3f8 100%);overflow:hidden}
+    .slide.active{opacity:1;visibility:visible;pointer-events:auto;z-index:2}
+    .slide.navy{color:#fff;background:radial-gradient(circle at 78% 18%,#244d7d 0,#16325c 43%,#102746 100%)}
+    .slide::after{content:"";position:absolute;width:520px;height:520px;border:1px solid #b8933e1c;border-radius:50%;right:-250px;top:-250px;pointer-events:none}
+    .navy::after{border-color:#b8933e42}
+    .kicker{display:flex;align-items:center;gap:20px;margin:0 0 18px;color:var(--gold);font-size:22px;letter-spacing:.17em;font-weight:800;text-transform:uppercase}
+    .kicker::before{content:"";width:44px;height:4px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h2{margin:0;font-size:56px;line-height:1.25;letter-spacing:.025em;color:var(--navy)}
+    .navy h2{color:#fff}
+    .lead{margin:16px 0 0;color:var(--gray);font-size:25px;line-height:1.7}
+    .navy .lead{color:#d9e5f0}
+    .header{position:relative;z-index:1;margin-bottom:35px}
+    .header.compact{margin-bottom:24px}
+    .grid{display:grid;gap:20px}
+    .card{position:relative;background:#fff;border:1px solid #d9e3ec;border-radius:14px;padding:24px 28px;box-shadow:0 12px 30px #16325c0d}
+    .card h3{margin:0 0 10px;color:var(--navy);font-size:27px;line-height:1.4}
+    .card p,.card li{margin:0;color:var(--gray);font-size:22px;line-height:1.62}
+    .conclusion{position:absolute;left:108px;right:108px;bottom:76px;min-height:72px;display:flex;align-items:center;padding:16px 27px;border-left:8px solid var(--gold);background:var(--navy);color:#fff;font-size:26px;line-height:1.45;font-weight:700;letter-spacing:.02em}
+    .navy .conclusion{background:#fff;color:var(--navy)}
+    .num{display:inline-grid;place-items:center;flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--ice);color:var(--gold);font-size:18px;font-weight:900;letter-spacing:.08em}
+    .row{display:flex;align-items:flex-start;gap:18px}
+    .step{transition:opacity .58s var(--ease),transform .58s var(--ease),filter .58s var(--ease)}
+    .enhanced .active .step:not(.revealed){opacity:.55;transform:translateY(10px);filter:none}
+    .enhanced .active .step.revealed{opacity:1;transform:none;filter:none}
+    .page{position:absolute;z-index:10;right:45px;bottom:29px;color:#758598;font-size:19px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+    .navy .page{color:#b7c8da}
+    .progress{position:absolute;z-index:9;left:0;bottom:0;height:5px;background:var(--gold);transition:width .5s var(--ease)}
+    .hint{position:absolute;z-index:12;left:44px;bottom:27px;color:#8392a3;font-size:16px;letter-spacing:.08em;opacity:.8}
+    .navy .hint{color:#aebfd0}
+
+    /* 01 */
+    #s1{padding:105px 130px}
+    .cover-tag{font-size:22px;letter-spacing:.2em;color:#c7d7e7;font-weight:700}
+    .cover-title{margin:170px 0 26px;font-size:74px;line-height:1.2;letter-spacing:.035em;max-width:1250px}
+    .gold-line{width:420px;height:5px;background:var(--gold);transform-origin:left;animation:draw .8s .25s var(--ease) both}
+    @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .keycopy{margin:29px 0 48px;max-width:1540px;color:#fff;font-size:30px;line-height:1.6;font-weight:700}
+    .cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #ffffff2d;padding-top:28px}
+    .brand{font-size:33px;font-weight:800;letter-spacing:.05em}
+    .desc{max-width:900px;color:#d2dfeb;font-size:22px;line-height:1.65}
+    #s1.active .cover-title{animation:fadeup .7s var(--ease) both}
+    @keyframes fadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+    /* 02 */
+    .reality-grid{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .reality-grid .card{min-height:200px;padding:25px 26px}
+    .reality-grid .num{margin-bottom:17px}
+    .reality-grid p{font-size:24px;line-height:1.58;color:var(--ink);font-weight:650}
+
+    /* 03 */
+    .why-grid{grid-template-columns:repeat(2,1fr);gap:18px;margin-top:25px}
+    .why-grid .card{min-height:215px}
+    .source{position:absolute;left:110px;bottom:166px;color:#6f7b87;font-size:17px}
+
+    /* 04 */
+    #s4 .barrier-title{margin:48px 0 24px;font-size:62px;line-height:1.35}
+    .strike{position:relative;color:#9fb1c4}
+    .strike::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:5px;background:var(--red);transform:rotate(-4deg)}
+    .gold{color:#d7b45f}
+    .barrier-copy{max-width:1550px;color:#d6e1ec;font-size:24px;line-height:1.7}
+    .barrier-grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+    .barrier-grid .card{background:#ffffff0c;border-color:#ffffff25;padding:18px 20px;min-height:122px;box-shadow:none}
+    .barrier-grid h3{color:#e2bd60;font-size:22px;margin-bottom:5px}
+    .barrier-grid p{color:#d4dfeb;font-size:18px;line-height:1.5}
+    .gold-close{margin:24px 0 0;padding:19px 24px;border:1px solid #b8933e88;color:#edcc79;font-size:22px;line-height:1.55;font-weight:700;background:#091b3055}
+
+    /* 05 */
+    .merge-wrap{display:grid;grid-template-columns:500px 590px 370px;gap:55px;align-items:center;margin:48px auto 0;width:1570px}
+    .merge-label{margin-bottom:16px;color:var(--gray);font-size:20px;font-weight:900;letter-spacing:.12em}
+    .before-stack{display:grid;gap:11px}
+    .before-box{padding:14px 20px;background:#fff;border:1px solid #d8e1ea;border-left:5px solid #aab6c1;border-radius:8px;font-size:22px;font-weight:700;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+    .merge-note{margin-top:15px;color:var(--red);font-size:19px;font-weight:700}
+    .office{position:relative;padding:30px 32px;border:3px solid var(--gold);border-radius:20px;background:var(--navy);color:#fff;box-shadow:0 30px 70px #16325c30}
+    .office::before{content:"AFTER｜外部の管理部";position:absolute;top:-40px;left:0;color:var(--gold);font-size:20px;font-weight:900;letter-spacing:.12em}
+    .office h3{margin:0 0 20px;color:#fff;font-size:33px}
+    .office-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .office-items span{padding:12px;background:#ffffff12;border-radius:7px;color:#e5edf4;font-size:18px;line-height:1.35}
+    .clinic{padding:40px 28px;text-align:center;border-radius:20px;background:var(--ice);border:2px solid #c9d7e4}
+    .clinic strong{display:block;color:var(--navy);font-size:38px}
+    .clinic span{display:block;margin-top:14px;color:var(--gray);font-size:22px;line-height:1.5}
+    .arrow-big{position:absolute;color:var(--gold);font-size:48px;font-weight:300}
+    .a1{left:641px}.a2{left:1282px}
+    #s5.active .before-stack.revealed .before-box{animation:merge .75s var(--ease) both}
+    #s5.active .before-stack.revealed .before-box:nth-child(2){animation-delay:.07s}#s5.active .before-stack.revealed .before-box:nth-child(3){animation-delay:.14s}#s5.active .before-stack.revealed .before-box:nth-child(4){animation-delay:.21s}#s5.active .before-stack.revealed .before-box:nth-child(5){animation-delay:.28s}
+    @keyframes merge{0%{transform:translateX(-55px);opacity:0}100%{transform:none;opacity:1}}
+
+    /* 06 */
+    .pillar-grid{grid-template-columns:repeat(3,1fr);margin-top:42px}
+    .pillar{min-height:520px;padding:34px 35px;border-top:8px solid var(--gold)}
+    .pillar:nth-child(2){border-color:var(--navy)}.pillar:nth-child(3){border-color:#53809f}
+    .pillar h3{font-size:38px;margin-bottom:24px}
+    .clean-list{list-style:none;padding:0;margin:0;display:grid;gap:17px}
+    .clean-list li{position:relative;padding:0 0 0 27px;color:var(--ink);font-size:22px;line-height:1.55}
+    .clean-list li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+
+    /* 07 */
+    .menu-table{margin-top:35px;border-radius:16px;overflow:hidden;border:1px solid #d5e0e9;background:#fff}
+    .trow{display:grid;grid-template-columns:260px 220px 270px 1fr;align-items:center;min-height:118px;border-bottom:1px solid #dde5ed;padding:0 28px}
+    .trow:last-child{border-bottom:0}.trow.head{min-height:62px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;letter-spacing:.08em}
+    .trow>div{padding-right:22px;font-size:21px;line-height:1.5}.trow .menu{font-size:25px;color:var(--navy);font-weight:900}.trow .price{color:var(--gold);font-weight:900}.trow .route{font-weight:800}
+
+    /* 08 */
+    .legal-flow{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:stretch;margin-top:28px}
+    .flow-node{padding:24px 28px;background:#fff;border:1px solid #d8e2eb;border-top:6px solid var(--navy);border-radius:12px}
+    .flow-node:last-child{border-color:#b8933e;border-top-color:var(--gold)}
+    .flow-node h3{font-size:25px}.flow-node p{font-size:19px;line-height:1.55}
+    .flow-arrow{display:grid;place-items:center;color:var(--gold);font-size:42px;transition:all .5s var(--ease)}
+    .effects{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.effects .card{padding:20px 23px}.effects h3{font-size:22px}.effects p{font-size:18px}
+    .legal-note{margin-top:18px;padding:15px 22px;background:#eaf1f8;color:#445363;font-size:17px;line-height:1.55;border-radius:9px}
+
+    /* 09 */
+    .cost-grid{grid-template-columns:1.05fr .95fr;gap:36px;margin-top:36px}
+    .cost-panel{padding:28px 35px;background:#fff;border:1px solid #d8e2eb;border-radius:16px}
+    .cost-panel h3{font-size:28px;color:var(--navy);margin-bottom:21px}.cost-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e4eaf0;font-size:20px}.cost-line strong{color:var(--navy)}
+    .cost-total{display:flex;justify-content:space-between;margin-top:20px;padding:18px 20px;background:#fff1ef;color:var(--red);font-size:28px;font-weight:900;border-radius:9px}
+    .standard{border:3px solid var(--gold);background:linear-gradient(145deg,#fff,#fffaf0)}
+    .big-price{margin:25px 0;color:var(--navy);font-size:76px;font-weight:900}.big-price small{font-size:28px}
+    .standard ul{margin:0;padding-left:25px;display:grid;gap:13px;color:var(--ink);font-size:20px;line-height:1.5}
+    .cost-note{margin-top:14px;color:var(--gray);font-size:16px}
+
+    /* 10 */
+    .diagnosis-grid{grid-template-columns:1fr 1fr;gap:28px;margin-top:42px}
+    .diagnosis{min-height:480px;padding:34px 38px}.diagnosis h3{font-size:31px;padding-bottom:18px;border-bottom:2px solid var(--gold)}
+    .diagnosis .clean-list{gap:14px}.diagnosis .clean-list li{font-size:21px}
+    .diagnosis-note{grid-column:1/-1;margin-top:-8px;padding:17px 24px;background:#fff9ea;border:1px solid #ead9ad;color:#6a5730;font-size:18px;line-height:1.55;border-radius:10px}
+
+    /* 11 */
+    .pricing-grid{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+    .price-card{min-height:335px;padding:29px 25px;border-top:7px solid #9ba9b7}.price-card.popular{border:3px solid var(--gold);border-top-width:7px;background:#fffdf7}
+    .plan{color:var(--navy);font-size:24px;font-weight:900}.amount{margin:17px 0 23px;color:var(--navy);font-size:43px;font-weight:900}.amount small{font-size:19px;color:var(--gray)}
+    .price-card p{font-size:19px;line-height:1.65}.badge{position:absolute;right:18px;top:18px;background:var(--gold);color:#fff;padding:6px 13px;border-radius:999px;font-size:16px;font-weight:900}
+    .spot{margin-top:20px;display:flex;align-items:center;gap:24px;padding:18px 27px;background:var(--ice);border-radius:10px}.spot h3{margin:0;color:var(--navy);font-size:21px;white-space:nowrap}.spot p{margin:0;color:var(--gray);font-size:17px;line-height:1.6}
+
+    /* 12 */
+    .switcher{position:absolute;right:110px;top:90px;display:flex;background:#e3ebf2;padding:4px;border-radius:999px;font-size:16px;font-weight:800}.switcher span{padding:8px 16px;border-radius:999px}.switcher .on{background:var(--navy);color:#fff}
+    .face{display:none}.face.on{display:block}
+    .compare-grid{display:grid;grid-template-columns:1fr 95px 1fr;align-items:stretch;margin-top:42px}
+    .compare-panel{padding:30px 35px;border-radius:16px;background:#fff;border:1px solid #dae2e9}.compare-panel.risk{border-top:8px solid var(--red)}.compare-panel.ok{border-top:8px solid #3b7b67}
+    .compare-panel h3{font-size:28px;color:var(--navy)}.compare-panel.risk h3{color:var(--red)}.compare-panel ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px}.compare-panel li{padding:13px 17px;background:#f5f7f9;border-radius:8px;color:var(--ink);font-size:21px}
+    .compare-arrow{display:grid;place-items:center;color:var(--gold);font-size:54px}
+    .face-conclusion{margin-top:25px;padding:18px 25px;background:var(--navy);color:#fff;font-size:24px;font-weight:800;border-left:8px solid var(--gold)}
+
+    /* 13 */
+    #s13{padding-top:70px}.simulation-layout{display:grid;grid-template-columns:1.16fr .84fr;gap:28px;margin-top:20px}
+    .chart-card{padding:22px 28px 18px;background:#fff;border:1px solid #d8e2eb;border-radius:16px}
+    .chart-card h3{margin:0;color:var(--navy);font-size:22px}.chart{width:100%;height:330px;display:block}.bar{fill:#8eabc3;transform-box:fill-box;transform-origin:center bottom}.bar:nth-of-type(n+8){fill:var(--gold)}
+    #s13.active .chart-card.revealed .bar{animation:grow .65s var(--ease) both}.bar:nth-of-type(2){animation-delay:.05s!important}.bar:nth-of-type(3){animation-delay:.1s!important}.bar:nth-of-type(4){animation-delay:.15s!important}.bar:nth-of-type(5){animation-delay:.2s!important}.bar:nth-of-type(6){animation-delay:.25s!important}.bar:nth-of-type(7){animation-delay:.3s!important}.bar:nth-of-type(8){animation-delay:.35s!important}.bar:nth-of-type(9){animation-delay:.4s!important}.bar:nth-of-type(10){animation-delay:.45s!important}.bar:nth-of-type(11){animation-delay:.5s!important}.bar:nth-of-type(12){animation-delay:.55s!important}
+    @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+    .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:9px}.metric{padding:15px;background:var(--ice);border-radius:9px;color:var(--gray);font-size:15px}.metric strong{display:block;margin-top:4px;color:var(--navy);font-size:29px}.metric:first-child strong{color:var(--gold)}
+    .basis{display:grid;gap:10px}.basis .card{padding:16px 18px;min-height:114px}.basis h3{font-size:19px;margin-bottom:4px}.basis p{font-size:15px;line-height:1.48}
+
+    /* 14 */
+    .timeline{position:relative;margin:140px 80px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:50px}.timeline::before{content:"";position:absolute;left:30px;right:30px;top:25px;height:4px;background:#cbd8e3}
+    .milestone{position:relative;padding-top:78px}.dot{position:absolute;z-index:1;top:0;left:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;border:6px solid var(--gold);color:var(--navy);font-weight:900;box-shadow:0 0 0 9px #eaf1f8}
+    .milestone h3{font-size:27px;color:var(--navy)}.milestone p{font-size:21px;line-height:1.65;color:var(--gray)}
+
+    /* 15 */
+    .team-grid{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.team-grid .card{min-height:210px;padding:27px}.team-grid h3{font-size:25px}.team-grid p{font-size:20px}.team-icon{width:38px;height:5px;background:var(--gold);margin-bottom:20px}
+
+    /* 16 */
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:100px}.next-step{position:relative;min-height:350px;padding:32px 25px;border-radius:14px;background:#fff;border:1px solid #d9e3ec;box-shadow:0 12px 30px #16325c0d}.next-step::after{content:"→";position:absolute;right:-17px;top:52px;z-index:3;color:var(--gold);font-size:28px}.next-step:last-child::after{display:none}.next-step .num{margin-bottom:25px}.next-step h3{font-size:25px;color:var(--navy)}.next-step p{font-size:19px;line-height:1.6;color:var(--gray)}.next-step:last-child{background:var(--navy);border:4px solid var(--gold)}.next-step:last-child h3{color:#e5c369}.next-step:last-child p{color:#dce7f0}
+    .next-close{text-align:center;margin:29px 0 0;color:var(--navy);font-size:25px;font-weight:800}
+
+    /* 17 */
+    #s17{padding:85px 120px}.refs-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:60px}.refs-grid h3{font-size:27px;color:#e5c369;border-bottom:1px solid #ffffff2d;padding-bottom:15px}.ref-list{display:grid;gap:17px}.ref-item{color:#d8e3ee;font-size:19px;line-height:1.6}.ref-item strong{color:#fff}.disclaimers{margin:0;padding-left:30px;display:grid;gap:12px;color:#d8e3ee;font-size:17px;line-height:1.55}.end-brand{position:absolute;left:120px;right:120px;bottom:90px;padding-top:25px;border-top:1px solid #ffffff32;color:#fff;font-size:25px;font-weight:800;letter-spacing:.05em}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<main class="deck" aria-label="歯科医院マーケティング管理室 企画提案書">
+  <section class="slide navy active" id="s1" data-label="表紙">
+    <div class="cover-tag">DENTAL MARKETING OFFICE / 企画提案書 2026</div>
+    <h1 class="cover-title">守りながら、自由診療を伸ばす。</h1><div class="gold-line"></div>
+    <p class="keycopy">広告表現を"判断"するのは、院長ではありません。私たちと提携する弁護士です。</p>
+    <div class="cover-bottom"><div class="brand">歯科医院マーケティング管理室</div><div class="desc">HP・SNS・LINE・院内導線・法令リスクを一括管理する外部マーケティング管理部。判断は提携士業が担うから、院内で抱え込まない。</div></div>
+  </section>
+
+  <section class="slide" id="s2" data-label="YOUR REALITY">
+    <header class="header compact"><div class="kicker">YOUR REALITY</div><h2>院長が、いま抱えている現実</h2></header>
+    <div class="grid reality-grid">
+      <div class="card step"><div class="num">01</div><p>自由診療を伸ばしたい。でも広告表現が怖くて、強く打ち出せない</p></div>
+      <div class="card step"><div class="num">02</div><p>HP会社・MEO業者・SNS代行・広告代理店が、それぞれバラバラ</p></div>
+      <div class="card step"><div class="num">03</div><p>医療広告ガイドラインを、院内で誰も正しく判断できない</p></div>
+      <div class="card step"><div class="num">04</div><p>スタッフがカウンセリングまで落とし込めず、相談が売上に変わらない</p></div>
+      <div class="card step"><div class="num">05</div><p>口コミ・症例写真・ビフォーアフターの扱いが、いつも不安</p></div>
+      <div class="card step"><div class="num">06</div><p>結果として強い発信ができず、自由診療の相談数が伸びない</p></div>
+    </div>
+    <div class="conclusion step">問題は「能力」ではなく、「横断して管理する人」がいないこと。</div>
+  </section>
+
+  <section class="slide" id="s3" data-label="WHY NOW">
+    <header class="header compact"><div class="kicker">WHY NOW</div><h2>なぜ今、対応が必要なのか</h2><p class="lead">脅すためではなく、事実として。医療広告の監視と規制は、年々強化されています。</p></header>
+    <div class="grid why-grid">
+      <div class="card step"><div class="row"><div class="num">01</div><div><h3>ガイドラインが最終改正</h3><p>令和8年3月30日付で医療広告ガイドラインが改正。SNS・動画を使った広告事例も拡充された。</p></div></div></div>
+      <div class="card step"><div class="row"><div class="num">02</div><div><h3>事例解説書が第6版に更新</h3><p>ネットパトロールで蓄積した実例をもとに、虚偽・誇大・比較優良・体験談などの事例を具体的に解説。</p></div></div></div>
+      <div class="card step"><div class="row"><div class="num">03</div><div><h3>通報・指摘の窓口が実在</h3><p>厚労省はネットパトロール事業と通報フォームを設置。同業や患者からの指摘が現実に起こり得る。</p></div></div></div>
+      <div class="card step"><div class="row"><div class="num">04</div><div><h3>最終判断は行政・専門家領域</h3><p>広告の相談は所管自治体の窓口へ。だからこそ、院内で抱え込まない確認体制が要る。</p></div></div></div>
+    </div>
+    <div class="source">出典: 厚生労働省「医療広告ガイドライン」「同Q&amp;A」「ウェブサイト等の事例解説書(第6版・令和8年3月30日)」「ネットパトロール事業」</div>
+    <div class="conclusion">指摘される前に整える。それが、自由診療を"止めずに"続けるための前提。</div>
+  </section>
+
+  <section class="slide navy" id="s4" data-label="THE REAL BARRIER">
+    <div class="kicker">THE REAL BARRIER</div>
+    <div class="step"><h2 class="barrier-title">動けない本当の理由は、<span class="strike">「不安」</span>ではなく<span class="gold">「面倒」</span>。</h2><p class="barrier-copy">不安は、調べれば解ける。ガイドラインも事例も公開されている。だが「面倒」は、すべてを止める。誰がやるか決まらない。毎日の管理が続かない。判断する時間がない。——こうして「いつか」のまま放置される。</p></div>
+    <div class="grid barrier-grid step">
+      <div class="card"><h3>広告表現の判断</h3><p>HP・SNS・チラシのどこがOK/NGか、院内で判断できない</p></div><div class="card"><h3>毎日の投稿・更新・管理</h3><p>SNS投稿やMEO更新が日々発生。誰も続けられず放置される</p></div><div class="card"><h3>口コミ・低評価の対応</h3><p>返信の文面づくりと運用が負担で、後回しになる</p></div>
+      <div class="card"><h3>コンプラ確認</h3><p>規制を毎回確認する時間も、専門知識も院内にない</p></div><div class="card"><h3>院内への落とし込み</h3><p>問診票・POP・受付トークを整える手が回らない</p></div><div class="card"><h3>「誰がやるか」問題</h3><p>片手間の自社運用に人件費を割くより、プロ運用の利用料に充てる方が安く・確実</p></div>
+    </div>
+    <div class="gold-close step">だから私たちは、まず「面倒」を消す。分解すれば、すべて「外部に任せられる作業」に変わる。不安は、その過程で自動的に消えていく。</div>
+  </section>
+
+  <section class="slide" id="s5" data-label="SOLUTION">
+    <header class="header"><div class="kicker">SOLUTION</div><h2>バラバラの外注を、ひとつの管理部へ</h2></header>
+    <div class="merge-wrap">
+      <div><div class="merge-label">BEFORE｜個別バラバラ</div><div class="before-stack step"><div class="before-box">HP会社</div><div class="before-box">MEO業者</div><div class="before-box">SNS代行</div><div class="before-box">広告代理店</div><div class="before-box">法務相談（都度）</div></div><div class="merge-note">窓口も責任も分散。院長が調整役に。</div></div>
+      <div class="arrow-big a1">→</div>
+      <div class="office step"><h3>歯科医院マーケティング管理室</h3><div class="office-items"><span>HP／自由診療ページ</span><span>SNS/LINE/口コミ/地図</span><span>広告運用（リスク管理込み）</span><span>表現チェック＋士業確認導線</span><span>院内導線/スタッフ台本</span></div></div>
+      <div class="arrow-big a2">→</div>
+      <div class="clinic step"><strong>医院</strong><span>院長は月1回の<br>確認のみ</span></div>
+    </div>
+    <div class="conclusion">「新しいシステム導入」ではなく、「責任を持つ外部の管理部」を置く。</div>
+  </section>
+
+  <section class="slide" id="s6" data-label="WHAT WE DO">
+    <header class="header"><div class="kicker">WHAT WE DO</div><h2>管理室がやること：守る・整える・伸ばす</h2></header>
+    <div class="grid pillar-grid">
+      <div class="card pillar step"><h3>守る</h3><ul class="clean-list"><li>医療広告リスク診断</li><li>表現チェック・証跡管理</li><li>通報・指摘の初動対応</li><li>専門家への確認導線</li></ul></div>
+      <div class="card pillar step"><h3>整える</h3><ul class="clean-list"><li>HP・自由診療ページ改善</li><li>SNS・LINE・口コミ導線</li><li>院内説明・スタッフ台本</li><li>地図/口コミの健全化</li></ul></div>
+      <div class="card pillar step"><h3>伸ばす</h3><ul class="clean-list"><li>自由診療の相談数増加</li><li>カウンセリング導線設計</li><li>広告運用（リスク管理込み）</li><li>月次の改善レポート</li></ul></div>
+    </div>
+    <div class="conclusion">院長の関与は、最低"月1回・数十分の確認"のみ。実行はすべて管理室。</div>
+  </section>
+
+  <section class="slide" id="s7" data-label="TARGET MENUS">
+    <header class="header compact"><div class="kicker">TARGET MENUS</div><h2>どの自由診療に効くのか（メニュー別）</h2></header>
+    <div class="menu-table"><div class="trow head"><div>対象メニュー</div><div>単価目安</div><div>主な導線</div><div>施策の例</div></div>
+      <div class="trow step"><div class="menu">ホワイトニング</div><div class="price">1.5〜5万円</div><div class="route">SNS・LINE</div><div>Instagram発信→LINE相談導線。始めやすい入口メニューとして設計</div></div>
+      <div class="trow step"><div class="menu">セラミック</div><div class="price">8〜15万円/本</div><div class="route">HP・院内</div><div>自由診療ページ改善＋チェアサイド説明ツールで"保険からの引き上げ"</div></div>
+      <div class="trow step"><div class="menu">インプラント</div><div class="price">30〜45万円/本</div><div class="route">HP・広告</div><div>症例情報の整理＋LP＋広告運用（表現チェック込み）で相談獲得</div></div>
+      <div class="trow step"><div class="menu">矯正（マウスピース等）</div><div class="price">60〜100万円</div><div class="route">HP・SNS・口コミ</div><div>相談会導線＋カウンセリング台本で、相談から成約までを設計</div></div>
+    </div><div class="conclusion">「自由診療を伸ばす」ではなく、"どのメニューを・どの導線で"まで落とす。</div>
+  </section>
+
+  <section class="slide" id="s8" data-label="COMPLIANCE × LEGAL">
+    <header class="header compact"><div class="kicker">COMPLIANCE × LEGAL</div><h2>法令リスクは、運用に内包（士業提携）</h2><p class="lead">院内で判断しない。グレーな表現は、提携する弁護士が最終的に判断します。</p></header>
+    <div class="legal-flow"><div class="flow-node"><h3>管理室</h3><p>日常の表現チェック・修正提案・証跡管理</p></div><div class="flow-arrow step">→</div><div class="flow-node"><h3>判断が割れる表現</h3><p>グレーゾーンを切り分け</p></div><div class="flow-arrow step">→</div><div class="flow-node"><h3>提携士業へ確認</h3><p>弁護士・行政書士等が最終確認</p></div></div>
+    <div class="grid effects"><div class="card"><h3>院内で判断しなくてよくなる</h3><p>OK/NGの判断を管理室が代行。院長・スタッフが法令を抱え込まない。</p></div><div class="card"><h3>指摘されにくい状態を保てる</h3><p>投稿前チェックと証跡管理で、虚偽・誇大・比較優良・体験談などの典型リスクを継続的に抑える。</p></div><div class="card"><h3>変化に追従できる</h3><p>ガイドライン・事例解説書・媒体規約の更新に合わせ、表現と記載を継続的にアップデート。</p></div></div>
+    <div class="legal-note">院長が、士業を個別に探して契約する必要はありません。管理室が士業（弁護士・行政書士・医療広告専門家）と提携し、必要時に確認できる体制を内包します。広告・口コミ・HP・LINE・法令リスクまで、窓口はひとつ。</div>
+    <div class="conclusion">「広告リスクを抑える運用体制」を整える。完全なリスクゼロは約束しない——だから信頼できる。</div>
+  </section>
+
+  <section class="slide" id="s9" data-label="COST LOGIC">
+    <header class="header compact"><div class="kicker">COST LOGIC</div><h2>「個別に発注」より「管理室」が得な理由</h2></header>
+    <div class="grid cost-grid"><div class="cost-panel"><h3>個別に発注した場合・市場相場の目安</h3><div class="cost-line step"><span>HP保守・修正</span><strong>月3万〜</strong></div><div class="cost-line step"><span>MEO・地図運用</span><strong>月3〜5万</strong></div><div class="cost-line step"><span>SNS運用代行</span><strong>月5〜15万</strong></div><div class="cost-line step"><span>広告運用（手数料）</span><strong>広告費の約20%</strong></div><div class="cost-line step"><span>広告表現の法務相談</span><strong>1件3〜5万 都度</strong></div><div class="cost-total step"><span>合計</span><span>月 約16〜28万円＋広告手数料</span></div></div>
+      <div class="cost-panel standard step"><h3>管理室スタンダード</h3><div class="big-price">月15万円</div><ul><li>HP・SNS・LINE・院内・地図を横断管理</li><li>広告表現チェックと専門家確認導線を内包</li><li>窓口は1つ・責任の所在が明確</li><li>月次レポートで相談数の改善を可視化</li></ul></div></div>
+    <div class="cost-note">※費用は一般的な市場相場の目安。実額は発注先・規模により変動します。</div><div class="conclusion">別々に払うより安く、横断管理で速く、責任の所在がひとつになる。</div>
+  </section>
+
+  <section class="slide" id="s10" data-label="FIRST DIAGNOSIS">
+    <header class="header compact"><div class="kicker">FIRST DIAGNOSIS</div><h2>まずは「初回 広告・自費導線診断」から</h2></header>
+    <div class="grid diagnosis-grid"><div class="card diagnosis step"><h3>診断する対象</h3><ul class="clean-list"><li>ホームページ/自由診療ページ</li><li>Googleマップ/口コミ導線</li><li>Instagram等SNS</li><li>LINEの相談導線</li><li>院内の説明資料/POP</li><li>スタッフの説明フロー</li></ul></div><div class="card diagnosis step"><h3>納品物</h3><ul class="clean-list"><li>NG/注意表現リスト</li><li>修正文の案</li><li>不足している記載のリスト</li><li>自費相談導線の改善案</li><li>改善の優先順位表</li><li>30日改善プラン</li></ul></div><div class="diagnosis-note">※導入事例づくりにご協力いただける医院は、先着限定の特別価格でご案内（安売りではなく、事例化のための枠です）。</div></div>
+    <div class="conclusion">いきなり契約ではなく、"現状の見える化"から。続けるかは診断後に判断。</div>
+  </section>
+
+  <section class="slide" id="s11" data-label="PRICING">
+    <header class="header compact"><div class="kicker">PRICING</div><h2>料金プラン</h2></header>
+    <div class="grid pricing-grid"><div class="card price-card step"><div class="plan">ライト</div><div class="amount">月5万円</div><p>月1回チェック・簡易改善</p></div><div class="card price-card popular step"><div class="plan">スタンダード</div><div class="amount">月15万円</div><p>HP/SNS/LINE改善・月次MTG</p><span class="badge step">人気</span></div><div class="card price-card step"><div class="plan">グロース</div><div class="amount">月30万円</div><p>自費導線・広告・院内台本まで</p></div><div class="card price-card step"><div class="plan">プレミアム</div><div class="amount">月50万円〜</div><p>複数院・分院展開・広告運用含む</p></div></div>
+    <div class="spot"><h3>スポット（単発）メニュー</h3><p>広告・チラシの表現チェック（単発）／自由診療ページ・LPの改修／口コミ返信テンプレート整備／広告出稿前の一括確認 ※内容に応じて都度お見積り</p></div>
+    <div class="conclusion">診断→モニター/ライト→標準→強化。小さく始めて、成果に応じて広げる。</div>
+  </section>
+
+  <section class="slide" id="s12" data-label="EXPRESSION FIX → BEFORE/AFTER">
+    <div class="switcher"><span class="on">表現の改善例</span><span>導入前 / 導入後</span></div>
+    <div class="face on"><header class="header"><div class="kicker">EXPRESSION FIX → BEFORE/AFTER</div><h2>表現の改善例｜指摘されにくい情報設計へ</h2></header><div class="compare-grid"><div class="compare-panel risk step"><h3>リスクが高い表現</h3><ul><li>「絶対に噛める」「必ず成功」</li><li>「地域No.1」「最高の治療」</li><li>加工した術前術後の写真</li><li>患者の体験談・口コミ転載</li><li>費用・期間・リスクの記載なし</li></ul></div><div class="compare-arrow">→</div><div class="compare-panel ok step"><h3>整えた表現</h3><ul><li>治療法・適応条件を事実で説明</li><li>他院比較をやめ、自院の方針を提示</li><li>条件を満たした症例情報の整理</li><li>体験談に頼らない情報設計</li><li>費用・期間・主なリスクを明記</li></ul></div></div><div class="face-conclusion">"盛る"のではなく"整える"。患者が相談しやすくなり、指摘も受けにくい。</div></div>
+    <div class="face"><header class="header"><div class="kicker">BEFORE / AFTER</div><h2>導入で、院内はこう変わる</h2></header><div class="compare-grid"><div class="compare-panel risk"><h3>導入前</h3><ul><li>HP会社に任せきり、中身は不明</li><li>SNS投稿が怖くて止まっている</li><li>口コミ対応が担当者まかせ</li><li>自由診療ページが弱い</li><li>スタッフ説明がバラバラ</li><li>広告を出してもリスクが不安</li></ul></div><div class="compare-arrow">→</div><div class="compare-panel ok"><h3>導入後</h3><ul><li>表現チェックの基準ができる</li><li>投稿前チェックで安全に発信できる</li><li>口コミ対応が標準化される</li><li>自由診療ページが整い相談が増える</li><li>スタッフ説明が統一される</li><li>指摘されにくい証跡管理ができる</li></ul></div></div><div class="face-conclusion">院長が判断・管理する時間を、相談数の改善に変える。</div></div>
+  </section>
+
+  <section class="slide" id="s13" data-label="SIMULATION × BASIS">
+    <header class="header compact"><div class="kicker">SIMULATION × BASIS</div><h2>自由診療売上の伸び方（院長視点・12ヶ月）</h2><p class="lead">導線が整うほど、自費の相談→成約→売上が、段階的に積み上がります（標準的な目安）。</p></header>
+    <div class="simulation-layout"><div class="chart-card step"><h3>月次追加自費売上（万円）</h3><svg class="chart" viewBox="0 0 900 330" role="img" aria-label="1月0万円から12月90万円までの棒グラフ"><line x1="50" y1="280" x2="875" y2="280" stroke="#b9c7d3" stroke-width="2"/><g font-size="16" fill="#657586" text-anchor="middle"><text x="78" y="307">1月</text><text x="146" y="307">2月</text><text x="214" y="307">3月</text><text x="282" y="307">4月</text><text x="350" y="307">5月</text><text x="418" y="307">6月</text><text x="486" y="307">7月</text><text x="554" y="307">8月</text><text x="622" y="307">9月</text><text x="690" y="307">10月</text><text x="758" y="307">11月</text><text x="826" y="307">12月</text></g><g><rect class="bar" x="56" y="278" width="44" height="2" rx="5"/><rect class="bar" x="124" y="252" width="44" height="28" rx="5"/><rect class="bar" x="192" y="224" width="44" height="56" rx="5"/><rect class="bar" x="260" y="182" width="44" height="98" rx="5"/><rect class="bar" x="328" y="154" width="44" height="126" rx="5"/><rect class="bar" x="396" y="126" width="44" height="154" rx="5"/><rect class="bar" x="464" y="112" width="44" height="168" rx="5"/><rect class="bar" x="532" y="84" width="44" height="196" rx="5"/><rect class="bar" x="600" y="70" width="44" height="210" rx="5"/><rect class="bar" x="668" y="56" width="44" height="224" rx="5"/><rect class="bar" x="736" y="34" width="44" height="246" rx="5"/><rect class="bar" x="804" y="28" width="44" height="252" rx="5"/></g><g font-size="14" fill="#46596b" text-anchor="middle"><text x="78" y="270">0</text><text x="146" y="245">10</text><text x="214" y="217">20</text><text x="282" y="175">35</text><text x="350" y="147">45</text><text x="418" y="119">55</text><text x="486" y="105">60</text><text x="554" y="77">70</text><text x="622" y="63">75</text><text x="690" y="49">80</text><text x="758" y="27">88</text><text x="826" y="21">90</text></g></svg><div class="metric-row"><div class="metric">年間累計（追加）<strong data-count="630">約630万円</strong></div><div class="metric">12ヶ月目（単月）<strong>約90万円/月</strong></div><div class="metric">顧問費（標準）<strong>年180万円</strong></div></div></div>
+      <div class="basis"><div class="card step"><h3>01 相談が増える根拠</h3><p>既存来院患者×自費への関心×導線改善による"顕在化"。HP・院内POP・LINE・広告の各改善が、相談の入口を段階的に増やす。</p></div><div class="card step"><h3>02 単価の根拠（目安）</h3><p>ホワイトニング1.5〜5万/セラミック8〜15万/本/インプラント30〜45万/本/矯正60〜100万。混合の平均単価を保守的に置いて試算。</p></div><div class="card step"><h3>03 成約率の根拠</h3><p>相談が増えても、カウンセリング設計・スタッフ台本がなければ成約しない。だから"導線＋院内"を同時に整える。</p></div><div class="card step"><h3>04 確定のさせ方</h3><p>上記はすべて目安。初回診断で、御院の患者数・メニュー・現状の相談数を実数に置き換えて再計算する。</p></div></div></div>
+    <div class="conclusion">自費売上の上乗せが顧問費を上回る——"払う以上に増える"を目指す設計。</div>
+  </section>
+
+  <section class="slide" id="s14" data-label="ROADMAP">
+    <header class="header"><div class="kicker">ROADMAP</div><h2>立ち上げロードマップ（最短8月プレリリース）</h2></header>
+    <div class="timeline"><div class="milestone step"><div class="dot">1</div><h3>〜7月 準備</h3><p>診断メニュー・表現チェック基準・士業提携の整備</p></div><div class="milestone step"><div class="dot">2</div><h3>8月 プレリリース</h3><p>先着医院で初回診断を提供し、改善事例を作る</p></div><div class="milestone step"><div class="dot">3</div><h3>9〜10月 本始動</h3><p>診断→改善→月額顧問へ。導入医院を拡大</p></div><div class="milestone step"><div class="dot">4</div><h3>11月〜 拡張</h3><p>自費強化プラン・複数院展開・広告運用を本格化</p></div></div>
+    <div class="conclusion">8月に動ける医院から、改善事例づくりを先行スタート。</div>
+  </section>
+
+  <section class="slide" id="s15" data-label="TEAM">
+    <header class="header compact"><div class="kicker">TEAM</div><h2>運用体制：窓口はひとつ、専門は分担</h2></header><div class="grid team-grid">
+      <div class="card step"><div class="team-icon"></div><h3>担当ディレクター</h3><p>院長の窓口。全体進行と意思決定の整理</p></div><div class="card step"><div class="team-icon"></div><h3>医療広告チェック担当</h3><p>投稿前チェック・表現修正・証跡管理</p></div><div class="card step"><div class="team-icon"></div><h3>HP/LP改善担当</h3><p>自由診療ページ・LPの改善</p></div><div class="card step"><div class="team-icon"></div><h3>SNS/LINE担当</h3><p>発信と相談導線の運用（地図/口コミ含む）</p></div><div class="card step"><div class="team-icon"></div><h3>提携士業</h3><p>弁護士・行政書士等が必要時に最終確認</p></div><div class="card step"><div class="team-icon"></div><h3>改善レポート</h3><p>相談数・予約・自費売上を月次で可視化</p></div></div>
+    <div class="conclusion">院長は"ひとつの窓口"とやり取りするだけ。専門は管理室が分担する。</div>
+  </section>
+
+  <section class="slide" id="s16" data-label="NEXT ACTION">
+    <header class="header"><div class="kicker">NEXT ACTION</div><h2>次の一歩（売り込みは、しません）</h2></header><div class="steps"><div class="next-step step"><div class="num">1</div><h3>初回ヒアリング</h3><p>現状と、伸ばしたい自費メニューを伺う</p></div><div class="next-step step"><div class="num">2</div><h3>簡易確認</h3><p>HP・SNS・LINE・地図をざっと点検</p></div><div class="next-step step"><div class="num">3</div><h3>リスクと改善余地を提示</h3><p>どこが危険で、どこを直すと相談が増えるか</p></div><div class="next-step step"><div class="num">4</div><h3>必要な範囲だけ見積</h3><p>全部入りを押し付けない</p></div><div class="next-step step"><div class="num">5</div><h3>30日改善スタート</h3><p>小さく始めて、成果で判断</p></div></div><p class="next-close">まずは「初回 広告・自費導線診断」から。続けるかどうかは、診断結果を見てからで構いません。</p>
+    <div class="conclusion">判断材料は、こちらがすべて揃えます。院長は「見て、決める」だけ。</div>
+  </section>
+
+  <section class="slide navy" id="s17" data-label="参考資料・免責">
+    <header class="header"><div class="kicker">REFERENCE / DISCLAIMER</div><h2>参考資料・免責</h2></header><div class="refs-grid"><div><h3>主要参考資料（いずれも厚生労働省）</h3><div class="ref-list"><div class="ref-item"><strong>医療広告ガイドライン（令和8年3月30日最終改正）</strong>＝広告表現チェックの判断基準</div><div class="ref-item"><strong>同Q&amp;A</strong>＝グレーゾーン表現の切り分けに使用</div><div class="ref-item"><strong>ウェブサイト等の事例解説書（第6版）</strong>＝虚偽・誇大・比較優良・体験談などの実例参照</div><div class="ref-item"><strong>医業等に係るウェブサイトの監視体制強化事業（ネットパトロール）</strong>＝通報・指摘リスクの前提として参照</div></div></div>
+      <div><h3>免責・注意事項</h3><ol class="disclaimers"><li>当社は、広告表現・導線改善の「支援」を行います。法的判断が必要な場合は、提携する専門家による確認を行います。</li><li>完全な「リスクゼロ」は約束しません。広告リスクを可視化し、指摘を受けにくい運用体制を整えることが役割です。</li><li>行政判断・媒体審査・第三者投稿・患者の口コミなど、当社の管理外の結果は保証しません。</li><li>集患数・自由診療売上の増加を保証するものではありません（本資料の数値は標準的な目安です）。</li><li>ガイドライン・自治体運用・媒体規約の変更により、対応内容が変わる場合があります。</li><li>医療広告に関する最終的なご相談は、医療機関を所管する自治体の窓口が案内されています。</li></ol></div></div><div class="end-brand">歯科医院マーケティング管理室｜歯科医院向け 企画提案書 / 2026</div>
+  </section>
+  <div class="hint">CLICK / → NEXT　　← BACK</div><div class="page"><span id="current">01</span> / 17</div><div class="progress"></div>
+</main>
+<script>
+  (()=>{
+    const slides=[...document.querySelectorAll('.slide')], currentEl=document.querySelector('#current'), progress=document.querySelector('.progress'), deck=document.querySelector('.deck');
+    let index=0, stepIndex=0, locked=false;
+    document.documentElement.classList.add('enhanced');
+    const scale=()=>document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));
+    const steps=()=>[...slides[index].querySelectorAll('.step')];
+    function paint(direction=1){
+      slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+      const list=steps(); list.forEach((el,i)=>el.classList.toggle('revealed',i<stepIndex));
+      currentEl.textContent=String(index+1).padStart(2,'0'); progress.style.width=`${(index+1)/slides.length*100}%`;
+      if(slides[index].id==='s13'&&stepIndex>0) animateCount();
+      history.replaceState(null,'',`#${index+1}`);
+    }
+    function next(){if(locked)return; const list=steps(); if(stepIndex<list.length){stepIndex++;paint();return} if(index<slides.length-1){index++;stepIndex=0;paint();}}
+    function back(){if(locked)return;if(index===11&&slides[11].querySelectorAll('.face')[1].classList.contains('on')){toggleFace();paint(-1);return}if(stepIndex>0){stepIndex--;paint(-1);return}if(index>0){index--;stepIndex=steps().length;paint(-1);}}
+    function animateCount(){const el=document.querySelector('[data-count]');if(el.dataset.done)return;el.dataset.done='1';const start=performance.now(),duration=800;function tick(t){const p=Math.min(1,(t-start)/duration);el.textContent=`約${Math.round(630*(1-Math.pow(1-p,3)))}万円`;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+    function toggleFace(){const slide=slides[11],faces=[...slide.querySelectorAll('.face')],tabs=[...slide.querySelectorAll('.switcher span')];faces.forEach(f=>f.classList.toggle('on'));tabs.forEach(t=>t.classList.toggle('on'));stepIndex=steps().length;}
+    addEventListener('resize',scale);scale();
+    addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(index===11&&stepIndex>=steps().length&&!slides[11].querySelectorAll('.face')[1].classList.contains('on'))toggleFace();else next()}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();back()}else if(e.key==='Home'){index=0;stepIndex=0;paint()}else if(e.key==='End'){index=slides.length-1;stepIndex=steps().length;paint()}});
+    deck.addEventListener('click',e=>{if(index===11&&stepIndex>=steps().length&&!slides[11].querySelectorAll('.face')[1].classList.contains('on')){toggleFace();return}next()});
+    const hash=Number(location.hash.slice(1));if(hash>=1&&hash<=17)index=hash-1;paint();
+  })();
+</script>
+</body>
+</html>
