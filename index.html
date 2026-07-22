@@ -42,6 +42,15 @@
     .progress{position:absolute;z-index:9;left:0;bottom:0;height:5px;background:var(--gold);transition:width .5s var(--ease)}
     .hint{position:absolute;z-index:12;left:44px;bottom:27px;color:#8392a3;font-size:16px;letter-spacing:.08em;opacity:.8}
     .navy .hint{color:#aebfd0}
+    .audio-start{position:absolute;z-index:15;left:130px;top:690px;display:inline-flex;align-items:center;gap:14px;padding:16px 25px;border:1px solid #d9bd78;border-radius:999px;background:#fff;color:var(--navy);font-size:21px;font-weight:900;letter-spacing:.04em;box-shadow:0 14px 35px #07182e55;cursor:pointer;transition:transform .35s var(--ease),background .35s var(--ease)}
+    .audio-start:hover{transform:translateY(-3px);background:#fff8e8}
+    .audio-start[hidden]{display:none}
+    .audio-off{position:absolute;z-index:30;right:42px;top:34px;display:none;padding:11px 18px;border:1px solid #ffffff66;border-radius:999px;background:#102746dd;color:#fff;font-size:16px;font-weight:800;letter-spacing:.05em;cursor:pointer}
+    .audio-status{position:absolute;z-index:29;right:160px;top:42px;display:none;align-items:center;gap:10px;color:var(--navy);font-size:15px;font-weight:900;letter-spacing:.12em}
+    .navy.active~.audio-status{color:#fff}
+    .audio-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 #b8933e77;animation:narrationPulse 1.8s infinite}
+    .audio-mode .audio-off,.audio-mode .audio-status{display:flex}
+    @keyframes narrationPulse{70%{box-shadow:0 0 0 10px #b8933e00}100%{box-shadow:0 0 0 0 #b8933e00}}
 
     /* 01 */
     #s1{padding:105px 130px}
@@ -177,7 +186,7 @@
     .next-close{text-align:center;margin:29px 0 0;color:var(--navy);font-size:25px;font-weight:800}
 
     /* 17 */
-    #s17{padding:85px 120px}.refs-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:60px}.refs-grid h3{font-size:27px;color:#e5c369;border-bottom:1px solid #ffffff2d;padding-bottom:15px}.ref-list{display:grid;gap:17px}.ref-item{color:#d8e3ee;font-size:19px;line-height:1.6}.ref-item strong{color:#fff}.disclaimers{margin:0;padding-left:30px;display:grid;gap:12px;color:#d8e3ee;font-size:17px;line-height:1.55}.end-brand{position:absolute;left:120px;right:120px;bottom:90px;padding-top:25px;border-top:1px solid #ffffff32;color:#fff;font-size:25px;font-weight:800;letter-spacing:.05em}
+    #s17{padding:85px 120px}.refs-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:60px}.refs-grid h3{font-size:27px;color:#e5c369;border-bottom:1px solid #ffffff2d;padding-bottom:15px}.ref-list{display:grid;gap:17px}.ref-item{color:#d8e3ee;font-size:19px;line-height:1.6}.ref-item strong{color:#fff}.disclaimers{margin:0;padding-left:30px;display:grid;gap:12px;color:#d8e3ee;font-size:17px;line-height:1.55}.end-brand{position:absolute;left:120px;right:120px;bottom:82px;padding-top:20px;border-top:1px solid #ffffff32;color:#fff;font-size:25px;font-weight:800;letter-spacing:.05em}.ai-disclosure{display:block;margin-top:9px;color:#b9c9d9;font-size:15px;font-weight:500;letter-spacing:.03em}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -187,6 +196,7 @@
     <div class="cover-tag">DENTAL MARKETING OFFICE / 企画提案書 2026</div>
     <h1 class="cover-title">守りながら、自由診療を伸ばす。</h1><div class="gold-line"></div>
     <p class="keycopy">広告表現を"判断"するのは、院長ではありません。私たちと提携する弁護士です。</p>
+    <button class="audio-start" id="audioStart" type="button">▶ 音声付きで再生</button>
     <div class="cover-bottom"><div class="brand">歯科医院マーケティング管理室</div><div class="desc">HP・SNS・LINE・院内導線・法令リスクを一括管理する外部マーケティング管理部。判断は提携士業が担うから、院内で抱え込まない。</div></div>
   </section>
 
@@ -299,9 +309,9 @@
   </section>
 
   <section class="slide" id="s14" data-label="ROADMAP">
-    <header class="header"><div class="kicker">ROADMAP</div><h2>立ち上げロードマップ（最短8月プレリリース）</h2></header>
-    <div class="timeline"><div class="milestone step"><div class="dot">1</div><h3>〜7月 準備</h3><p>診断メニュー・表現チェック基準・士業提携の整備</p></div><div class="milestone step"><div class="dot">2</div><h3>8月 プレリリース</h3><p>先着医院で初回診断を提供し、改善事例を作る</p></div><div class="milestone step"><div class="dot">3</div><h3>9〜10月 本始動</h3><p>診断→改善→月額顧問へ。導入医院を拡大</p></div><div class="milestone step"><div class="dot">4</div><h3>11月〜 拡張</h3><p>自費強化プラン・複数院展開・広告運用を本格化</p></div></div>
-    <div class="conclusion">8月に動ける医院から、改善事例づくりを先行スタート。</div>
+    <header class="header"><div class="kicker">ROADMAP</div><h2>立ち上げロードマップ（10月プレリリース）</h2></header>
+    <div class="timeline"><div class="milestone step"><div class="dot">1</div><h3>〜9月 準備</h3><p>診断メニュー・表現チェック基準・士業提携の整備</p></div><div class="milestone step"><div class="dot">2</div><h3>10月 プレリリース</h3><p>先着医院で初回診断を提供し、改善事例を作る</p></div><div class="milestone step"><div class="dot">3</div><h3>11〜12月 本始動</h3><p>診断→改善→月額顧問へ。導入医院を拡大</p></div><div class="milestone step"><div class="dot">4</div><h3>2027年1月〜 拡張</h3><p>自費強化プラン・複数院展開・広告運用を本格化</p></div></div>
+    <div class="conclusion">10月に動ける医院から、改善事例づくりを先行スタート。</div>
   </section>
 
   <section class="slide" id="s15" data-label="TEAM">
@@ -317,21 +327,25 @@
 
   <section class="slide navy" id="s17" data-label="参考資料・免責">
     <header class="header"><div class="kicker">REFERENCE / DISCLAIMER</div><h2>参考資料・免責</h2></header><div class="refs-grid"><div><h3>主要参考資料（いずれも厚生労働省）</h3><div class="ref-list"><div class="ref-item"><strong>医療広告ガイドライン（令和8年3月30日最終改正）</strong>＝広告表現チェックの判断基準</div><div class="ref-item"><strong>同Q&amp;A</strong>＝グレーゾーン表現の切り分けに使用</div><div class="ref-item"><strong>ウェブサイト等の事例解説書（第6版）</strong>＝虚偽・誇大・比較優良・体験談などの実例参照</div><div class="ref-item"><strong>医業等に係るウェブサイトの監視体制強化事業（ネットパトロール）</strong>＝通報・指摘リスクの前提として参照</div></div></div>
-      <div><h3>免責・注意事項</h3><ol class="disclaimers"><li>当社は、広告表現・導線改善の「支援」を行います。法的判断が必要な場合は、提携する専門家による確認を行います。</li><li>完全な「リスクゼロ」は約束しません。広告リスクを可視化し、指摘を受けにくい運用体制を整えることが役割です。</li><li>行政判断・媒体審査・第三者投稿・患者の口コミなど、当社の管理外の結果は保証しません。</li><li>集患数・自由診療売上の増加を保証するものではありません（本資料の数値は標準的な目安です）。</li><li>ガイドライン・自治体運用・媒体規約の変更により、対応内容が変わる場合があります。</li><li>医療広告に関する最終的なご相談は、医療機関を所管する自治体の窓口が案内されています。</li></ol></div></div><div class="end-brand">歯科医院マーケティング管理室｜歯科医院向け 企画提案書 / 2026</div>
+      <div><h3>免責・注意事項</h3><ol class="disclaimers"><li>当社は、広告表現・導線改善の「支援」を行います。法的判断が必要な場合は、提携する専門家による確認を行います。</li><li>完全な「リスクゼロ」は約束しません。広告リスクを可視化し、指摘を受けにくい運用体制を整えることが役割です。</li><li>行政判断・媒体審査・第三者投稿・患者の口コミなど、当社の管理外の結果は保証しません。</li><li>集患数・自由診療売上の増加を保証するものではありません（本資料の数値は標準的な目安です）。</li><li>ガイドライン・自治体運用・媒体規約の変更により、対応内容が変わる場合があります。</li><li>医療広告に関する最終的なご相談は、医療機関を所管する自治体の窓口が案内されています。</li></ol></div></div><div class="end-brand">歯科医院マーケティング管理室｜歯科医院向け 企画提案書 / 2026<span class="ai-disclosure">※ナレーションはAI音声合成により作成しています</span></div>
   </section>
-  <div class="hint">CLICK / → NEXT　　← BACK</div><div class="page"><span id="current">01</span> / 17</div><div class="progress"></div>
+  <button class="audio-off" id="audioOff" type="button">音声OFF</button><div class="audio-status" id="audioStatus" aria-live="polite">NARRATION 01 / 17</div>
+  <div class="hint">CLICK / → NEXT　　← BACK</div><div class="page"><span id="current">01</span> / 17</div><div class="progress"></div><audio id="narration" preload="metadata"></audio>
 </main>
 <script>
   (()=>{
-    const slides=[...document.querySelectorAll('.slide')], currentEl=document.querySelector('#current'), progress=document.querySelector('.progress'), deck=document.querySelector('.deck');
-    let index=0, stepIndex=0, locked=false;
+    const slides=[...document.querySelectorAll('.slide')], currentEl=document.querySelector('#current'), progress=document.querySelector('.progress'), deck=document.querySelector('.deck'), hint=document.querySelector('.hint'), narration=document.querySelector('#narration'), audioStart=document.querySelector('#audioStart'), audioOff=document.querySelector('#audioOff'), audioStatus=document.querySelector('#audioStatus');
+    let index=0, stepIndex=0, locked=false, audioMode=false, advanceTimer=0, narrationToken=0;
     document.documentElement.classList.add('enhanced');
     const scale=()=>document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));
     const steps=()=>[...slides[index].querySelectorAll('.step')];
+    const faceTwo=()=>slides[11].querySelectorAll('.face')[1].classList.contains('on');
+    function setFaceTwo(show){const faces=[...slides[11].querySelectorAll('.face')],tabs=[...slides[11].querySelectorAll('.switcher span')];faces.forEach((f,i)=>f.classList.toggle('on',show?i===1:i===0));tabs.forEach((t,i)=>t.classList.toggle('on',show?i===1:i===0));}
     function paint(direction=1){
       slides.forEach((s,i)=>s.classList.toggle('active',i===index));
       const list=steps(); list.forEach((el,i)=>el.classList.toggle('revealed',i<stepIndex));
       currentEl.textContent=String(index+1).padStart(2,'0'); progress.style.width=`${(index+1)/slides.length*100}%`;
+      audioStatus.textContent=`NARRATION ${String(index+1).padStart(2,'0')} / 17`;
       if(slides[index].id==='s13'&&stepIndex>0) animateCount();
       history.replaceState(null,'',`#${index+1}`);
     }
@@ -339,10 +353,26 @@
     function back(){if(locked)return;if(index===11&&slides[11].querySelectorAll('.face')[1].classList.contains('on')){toggleFace();paint(-1);return}if(stepIndex>0){stepIndex--;paint(-1);return}if(index>0){index--;stepIndex=steps().length;paint(-1);}}
     function animateCount(){const el=document.querySelector('[data-count]');if(el.dataset.done)return;el.dataset.done='1';const start=performance.now(),duration=800;function tick(t){const p=Math.min(1,(t-start)/duration);el.textContent=`約${Math.round(630*(1-Math.pow(1-p,3)))}万円`;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
     function toggleFace(){const slide=slides[11],faces=[...slide.querySelectorAll('.face')],tabs=[...slide.querySelectorAll('.switcher span')];faces.forEach(f=>f.classList.toggle('on'));tabs.forEach(t=>t.classList.toggle('on'));stepIndex=steps().length;}
+    function stopNarration(){narrationToken++;clearTimeout(advanceTimer);narration.pause();narration.removeAttribute('src');narration.load();}
+    function setAudioMode(enabled){audioMode=enabled;document.documentElement.classList.toggle('audio-mode',enabled);hint.textContent=enabled?'CLICK / → SKIP　　← BACK':'CLICK / → NEXT　　← BACK';if(!enabled){stopNarration();audioStart.hidden=false;audioStart.textContent='▶ 音声付きで再生';}}
+    async function playNarration(){
+      if(!audioMode)return;clearTimeout(advanceTimer);const token=++narrationToken;narration.pause();stepIndex=0;if(index===11)setFaceTwo(false);paint();
+      narration.src=`audio/${String(index+1).padStart(2,'0')}.mp3`;narration.load();
+      try{await narration.play();if(token!==narrationToken)return;audioStart.hidden=true;audioStatus.textContent=`NARRATION ${String(index+1).padStart(2,'0')} / 17`;}
+      catch(error){if(token!==narrationToken)return;audioStart.hidden=false;audioStart.textContent='▶ クリックして音声を開始';audioStatus.textContent='音声の開始待ち';}
+    }
+    function moveAudio(delta){if(!audioMode)return;const target=Math.max(0,Math.min(slides.length-1,index+delta));if(target===index)return;clearTimeout(advanceTimer);narration.pause();narrationToken++;index=target;stepIndex=0;if(index===11)setFaceTwo(false);paint();playNarration();}
+    function syncNarrationSteps(){if(!audioMode||!Number.isFinite(narration.duration)||narration.duration<=0)return;const list=steps(),extra=index===11?1:0,total=list.length+extra;if(!total)return;const target=Math.min(total,Math.floor((narration.currentTime/narration.duration)*(total+1)));const revealTarget=Math.min(list.length,target);let changed=false;if(revealTarget>stepIndex){stepIndex=revealTarget;changed=true}if(index===11&&target>list.length&&!faceTwo()){setFaceTwo(true);changed=true}if(changed)paint();}
+    narration.addEventListener('timeupdate',syncNarrationSteps);
+    narration.addEventListener('ended',()=>{if(!audioMode)return;stepIndex=steps().length;if(index===11)setFaceTwo(true);paint();if(index<slides.length-1)advanceTimer=setTimeout(()=>moveAudio(1),1000);});
+    narration.addEventListener('error',()=>{if(!audioMode)return;audioStatus.textContent='音声を読み込めません';audioStart.hidden=index!==0;});
+    audioStart.addEventListener('click',e=>{e.stopPropagation();setAudioMode(true);playNarration();});
+    audioOff.addEventListener('click',e=>{e.stopPropagation();setAudioMode(false);});
     addEventListener('resize',scale);scale();
-    addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(index===11&&stepIndex>=steps().length&&!slides[11].querySelectorAll('.face')[1].classList.contains('on'))toggleFace();else next()}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();back()}else if(e.key==='Home'){index=0;stepIndex=0;paint()}else if(e.key==='End'){index=slides.length-1;stepIndex=steps().length;paint()}});
-    deck.addEventListener('click',e=>{if(index===11&&stepIndex>=steps().length&&!slides[11].querySelectorAll('.face')[1].classList.contains('on')){toggleFace();return}next()});
+    addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(audioMode)moveAudio(1);else if(index===11&&stepIndex>=steps().length&&!faceTwo())toggleFace();else next()}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();if(audioMode)moveAudio(-1);else back()}else if(!audioMode&&e.key==='Home'){index=0;stepIndex=0;paint()}else if(!audioMode&&e.key==='End'){index=slides.length-1;stepIndex=steps().length;paint()}});
+    deck.addEventListener('click',e=>{if(e.target.closest('button'))return;if(audioMode){moveAudio(1);return}if(index===11&&stepIndex>=steps().length&&!faceTwo()){toggleFace();return}next()});
     const hash=Number(location.hash.slice(1));if(hash>=1&&hash<=17)index=hash-1;paint();
+    if(new URLSearchParams(location.search).get('audio')==='1'){setAudioMode(true);audioStart.textContent='▶ クリックして音声を開始';playNarration();}
   })();
 </script>
 </body>
