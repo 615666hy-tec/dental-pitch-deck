@@ -336,6 +336,7 @@
   (()=>{
     const slides=[...document.querySelectorAll('.slide')], currentEl=document.querySelector('#current'), progress=document.querySelector('.progress'), deck=document.querySelector('.deck'), hint=document.querySelector('.hint'), narration=document.querySelector('#narration'), audioStart=document.querySelector('#audioStart'), audioOff=document.querySelector('#audioOff'), audioStatus=document.querySelector('#audioStatus');
     let index=0, stepIndex=0, locked=false, audioMode=false, advanceTimer=0, narrationToken=0;
+    const narrationRate=1.12;
     document.documentElement.classList.add('enhanced');
     const scale=()=>document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));
     const steps=()=>[...slides[index].querySelectorAll('.step')];
@@ -353,22 +354,25 @@
     function back(){if(locked)return;if(index===11&&slides[11].querySelectorAll('.face')[1].classList.contains('on')){toggleFace();paint(-1);return}if(stepIndex>0){stepIndex--;paint(-1);return}if(index>0){index--;stepIndex=steps().length;paint(-1);}}
     function animateCount(){const el=document.querySelector('[data-count]');if(el.dataset.done)return;el.dataset.done='1';const start=performance.now(),duration=800;function tick(t){const p=Math.min(1,(t-start)/duration);el.textContent=`約${Math.round(630*(1-Math.pow(1-p,3)))}万円`;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
     function toggleFace(){const slide=slides[11],faces=[...slide.querySelectorAll('.face')],tabs=[...slide.querySelectorAll('.switcher span')];faces.forEach(f=>f.classList.toggle('on'));tabs.forEach(t=>t.classList.toggle('on'));stepIndex=steps().length;}
+    function applyNarrationRate(){narration.defaultPlaybackRate=narrationRate;narration.playbackRate=narrationRate;}
     function stopNarration(){narrationToken++;clearTimeout(advanceTimer);narration.pause();narration.removeAttribute('src');narration.load();}
     function setAudioMode(enabled){audioMode=enabled;document.documentElement.classList.toggle('audio-mode',enabled);hint.textContent=enabled?'CLICK / → SKIP　　← BACK':'CLICK / → NEXT　　← BACK';if(!enabled){stopNarration();audioStart.hidden=false;audioStart.textContent='▶ 音声付きで再生';}}
     async function playNarration(){
       if(!audioMode)return;clearTimeout(advanceTimer);const token=++narrationToken;narration.pause();stepIndex=0;if(index===11)setFaceTwo(false);paint();
-      narration.src=`audio/${String(index+1).padStart(2,'0')}.mp3`;narration.load();
-      try{await narration.play();if(token!==narrationToken)return;audioStart.hidden=true;audioStatus.textContent=`NARRATION ${String(index+1).padStart(2,'0')} / 17`;}
+      narration.src=`audio/${String(index+1).padStart(2,'0')}.mp3`;applyNarrationRate();narration.load();
+      try{await narration.play();applyNarrationRate();if(token!==narrationToken)return;audioStart.hidden=true;audioStatus.textContent=`NARRATION ${String(index+1).padStart(2,'0')} / 17`;}
       catch(error){if(token!==narrationToken)return;audioStart.hidden=false;audioStart.textContent='▶ クリックして音声を開始';audioStatus.textContent='音声の開始待ち';}
     }
     function moveAudio(delta){if(!audioMode)return;const target=Math.max(0,Math.min(slides.length-1,index+delta));if(target===index)return;clearTimeout(advanceTimer);narration.pause();narrationToken++;index=target;stepIndex=0;if(index===11)setFaceTwo(false);paint();playNarration();}
     function syncNarrationSteps(){if(!audioMode||!Number.isFinite(narration.duration)||narration.duration<=0)return;const list=steps(),extra=index===11?1:0,total=list.length+extra;if(!total)return;const target=Math.min(total,Math.floor((narration.currentTime/narration.duration)*(total+1)));const revealTarget=Math.min(list.length,target);let changed=false;if(revealTarget>stepIndex){stepIndex=revealTarget;changed=true}if(index===11&&target>list.length&&!faceTwo()){setFaceTwo(true);changed=true}if(changed)paint();}
     narration.addEventListener('timeupdate',syncNarrationSteps);
+    narration.addEventListener('loadedmetadata',applyNarrationRate);
+    narration.addEventListener('play',applyNarrationRate);
     narration.addEventListener('ended',()=>{if(!audioMode)return;stepIndex=steps().length;if(index===11)setFaceTwo(true);paint();if(index<slides.length-1)advanceTimer=setTimeout(()=>moveAudio(1),1000);});
     narration.addEventListener('error',()=>{if(!audioMode)return;audioStatus.textContent='音声を読み込めません';audioStart.hidden=index!==0;});
     audioStart.addEventListener('click',e=>{e.stopPropagation();setAudioMode(true);playNarration();});
     audioOff.addEventListener('click',e=>{e.stopPropagation();setAudioMode(false);});
-    addEventListener('resize',scale);scale();
+    addEventListener('resize',scale);scale();applyNarrationRate();
     addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(audioMode)moveAudio(1);else if(index===11&&stepIndex>=steps().length&&!faceTwo())toggleFace();else next()}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();if(audioMode)moveAudio(-1);else back()}else if(!audioMode&&e.key==='Home'){index=0;stepIndex=0;paint()}else if(!audioMode&&e.key==='End'){index=slides.length-1;stepIndex=steps().length;paint()}});
     deck.addEventListener('click',e=>{if(e.target.closest('button'))return;if(audioMode){moveAudio(1);return}if(index===11&&stepIndex>=steps().length&&!faceTwo()){toggleFace();return}next()});
     const hash=Number(location.hash.slice(1));if(hash>=1&&hash<=17)index=hash-1;paint();
